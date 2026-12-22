@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Утро</title>
+  <style>
+    :root {
+      --bg: #fbf7f0;
+      --surface: rgba(255, 255, 255, .82);
+      --ink: #252a36;
+      --muted: #777a81;
+      --accent: #b96852;
+      --accent-soft: #f2d8cc;
+      --line: rgba(37, 42, 54, .09);
+      --shadow: 0 14px 34px rgba(95, 68, 48, .08);
+      --font-size: 19px;
+    }
+    :root.night {
+      --bg: #171922;
+      --surface: rgba(38, 41, 52, .92);
+      --ink: #f3efe8;
+      --muted: #b2b1b8;
+      --accent: #dfa18d;
+      --accent-soft: #4c3a37;
+      --line: rgba(255, 255, 255, .08);
+      --shadow: 0 14px 34px rgba(0, 0, 0, .22);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(244, 167, 124, .18), transparent 24rem),
+        var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      transition: background .25s, color .25s;
+    }
+    .app {
+      width: min(680px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: env(safe-area-inset-top) 18px calc(30px + env(safe-area-inset-bottom));
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 82px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .sun {
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff1c9, #f3a67d);
+      box-shadow: 0 8px 22px rgba(202, 126, 91, .18);
+    }
+    .sun svg { width: 22px; height: 22px; }
+    .brand-name { font-size: 14px; color: var(--muted); line-height: 1.25; }
+    .brand-name strong { display: block; color: var(--ink); font-size: 20px; letter-spacing: -.02em; }
+    .actions { display: flex; gap: 8px; }
+    button {
+      border: 0;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .icon-button {
+      width: 43px; height: 43px;
+      display: grid; place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+    }
+    .icon-button svg { width: 20px; height: 20px; }
+    .hero {
+      margin: 5px 0 16px;
+      padding: 26px 24px 22px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .date { margin: 0 0 22px; color: var(--muted); font-size: 14px; }
+    .blessing {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: var(--font-size);
+      line-height: 1.72;
+      letter-spacing: .005em;
+    }
+    .quote-mark {
+      float: left;
+      height: 42px;
+      margin: -9px 7px 0 0;
+      color: var(--accent);
+      font-size: 58px;
+      line-height: 1;
+    }
+    .cards { display: grid; gap: 11px; }
+    .card {
+      width: 100%;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--surface);
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(95, 68, 48, .04);
+      transition: transform .18s, background .18s;
+    }
+    .card:active { transform: scale(.985); }
+    .card-number {
+      flex: 0 0 auto;
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .card-text strong { display: block; font-size: 15px; }
+    .card-text span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 2px 0;
+    }
+    .font-sizes { display: flex; align-items: center; gap: 5px; }
+    .font-sizes button {
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--surface);
+    }
+    .font-sizes button.active { color: var(--accent); background: var(--accent-soft); }
+    .share {
+      height: 38px;
+      display: flex; align-items: center; gap: 7px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .share svg { width: 17px; height: 17px; }
+    .toast {
+      position: fixed;
+      left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 30px);
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: .25s;
+    }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    @media (min-width: 600px) {
+      .app { padding-left: 30px; padding-right: 30px; }
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .card { min-height: 118px; align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <div class="sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#a85f48" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3.5"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+          </svg>
+        </div>
+        <div class="brand-name"><strong>Утро</strong><span id="greeting">Доброе утро</span></div>
+      </div>
+      <div class="actions">
+        <button class="icon-button" id="keepAwake" aria-label="Не выключать экран">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3h8M12 3v6M8.5 9.5h7l3 3.5v5.5A2 2 0 0 1 16.5 21h-9a2 2 0 0 1-2-2.5V13l3-3.5Z"/>
+          </svg>
+        </button>
+        <button class="icon-button" id="theme" aria-label="Ночной режим">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="prayerTitle">
+      <p class="eyebrow" id="prayerTitle">Утренняя молитва</p>
+      <p class="date" id="date"></p>
+      <p class="blessing"><span class="quote-mark">“</span>
+        Благодарю Тебя за этот новый день и за спокойный сон.
+        Укажи мне путь, дай ясность мыслям, кротость словам и силы для добрых дел.
+        Пусть во мне будет мир, в доме — любовь, а в сердце — благодарность.
+        Помоги заметить нуждающегося рядом и быть сегодня добрым присутствием.
+        Пусть этот день принесёт пользу всем, кого я встречу.
+      </p>
+    </section>
+
+    <section class="cards" aria-label="Молитвенные памятки">
+      <button class="card" data-toast="Заметили главное в этом дне">
+        <span class="card-number">1</span>
+        <span class="card-text"><strong>Благодарность</strong><span>Назови три благословения</span></span>
+      </button>
+      <button class="card" data-toast="Намерение сохранено на этот день">
+        <span class="card-number">2</span>
+        <span class="card-text"><strong>Намерение</strong><span>Выбери главное дело дня</span></span>
+      </button>
+      <button class="card" data-toast="Сделайте паузу и вдохните глубже">
+        <span class="card-number">3</span>
+        <span class="card-text"><strong>Спокойствие</strong><span>Начни с тихого вдоха</span></span>
+      </button>
+    </section>
+
+    <div class="toolbar">
+      <div class="font-sizes" aria-label="Размер текста">
+        <button data-size="17" aria-label="Мелкий текст">A</button>
+        <button data-size="19" class="active" aria-label="Средний текст">A</button>
+        <button data-size="22" aria-label="Крупный текст" style="font-size:17px">A</button>
+      </div>
+      <button class="share" id="share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="18" cy="19" r="2"/>
+          <path d="m8 11 8-5M8 13l8 5"/>
+        </svg>
+        Поделиться
+      </button>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const root = document.documentElement;
+    const toast = document.getElementById('toast');
+    const now = new Date();
+    document.getElementById('date').textContent = now.toLocaleDateString('ru-RU', {
+      weekday: 'long', day: 'numeric', month: 'long'
+    });
+    const hour = now.getHours();
+    document.getElementById('greeting').textContent =
+      hour < 12 ? 'Доброе утро' : hour < 18 ? 'Добрый день' : 'Добрый вечер';
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    const savedTheme = localStorage.getItem('utro-theme');
+    if (savedTheme === 'night') root.classList.add('night');
+    const savedSize = localStorage.getItem('utro-size');
+    if (savedSize) setSize(savedSize);
+
+    document.getElementById('theme').addEventListener('click', () => {
+      root.classList.toggle('night');
+      localStorage.setItem('utro-theme', root.classList.contains('night') ? 'night' : 'day');
+    });
+
+    function setSize(size) {
+      root.style.setProperty('--font-size', size + 'px');
+      document.querySelectorAll('.font-sizes button').forEach(button => {
+        button.classList.toggle('active', button.dataset.size === String(size));
+      });
+      localStorage.setItem('utro-size', size);
+    }
+    document.querySelectorAll('.font-sizes button').forEach(button => {
+      button.addEventListener('click', () => setSize(button.dataset.size));
+    });
+
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('click', () => showToast(card.dataset.toast));
+    });
+
+    let keepAwake = false;
+    document.getElementById('keepAwake').addEventListener('click', () => {
+      keepAwake = !keepAwake;
+      try {
+        if (window.UtroBridge) {
+          UtroBridge.setKeepScreenOn(keepAwake);
+        }
+      } catch (_) {}
+      showToast(keepAwake ? 'Экран останется включённым' : 'Экран может выключиться');
+    });
+
+    document.getElementById('share').addEventListener('click', async () => {
+      const text = document.querySelector('.blessing').innerText;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'Утренняя молитва', text }); }
+        catch (_) {}
+      } else {
+        showToast('Поделиться недоступно');
+      }
+    });
+  </script>
+</body>
+</html>
